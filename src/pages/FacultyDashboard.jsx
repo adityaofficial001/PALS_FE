@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
-import { getFacultyDashboard, getFacultyCourses, createFacultyCourse, submitLectureLog, createAssignment, getAllCommunityPosts, createCommunityPost, getFacultyAssignments, getFacultySubmissions, getFacultyLectures } from '../services/api';
+import { getFacultyDashboard, getFacultyCourses, createFacultyCourse, submitLectureLog, createAssignment, getAllCommunityPosts, createCommunityPost, getFacultyAssignments, getFacultySubmissions, getFacultyLectures, BASE_URL } from '../services/api';
 import { useToast, ToastContainer } from '../components/Toast';
 import { getBatches, getPendingDrafts, getAssessments, getBatchCourses, getCourseResources, addResource, getBatchStudents } from '../services/mockDataService';
 import { Upload, Users, BookOpen, FileText, AlertCircle, Clock, CheckCircle, PlusCircle, Image as ImageIcon, Send, User, Edit, Save, Trash, ArrowLeft, PlayCircle, ChevronRight, Loader2 } from 'lucide-react';
@@ -110,8 +110,8 @@ const FacultyDashboard = () => {
         const fetchFacultyMetrics = async () => {
             try {
                 setIsLoadingStats(true);
-                const response = await axios.get("https://pals-be.onrender.com/api/faculty/dashboard", {
-                    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+                const response = await axios.get(`${BASE_URL}/api/faculty/dashboard`, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem("pals_token")}` }
                 });
                 const data = response.data?.data || response.data || {};
                 setDashboardStats({

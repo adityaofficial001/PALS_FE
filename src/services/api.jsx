@@ -1,4 +1,4 @@
-export const BASE_URL = 'https://pals-be.onrender.com';
+export const BASE_URL = 'http://localhost:4000';
 
 const getHeaders = () => {
     const token = localStorage.getItem('pals_token');
@@ -9,14 +9,6 @@ const getHeaders = () => {
 };
 
 const handleResponse = async (response) => {
-    if (response.status === 401) {
-        console.warn("Authentication Token has Expired. Evicting active terminal authorization layers...");
-        localStorage.clear();
-        alert("Your credentials have expired. Please log in again.");
-        window.location.href = "/login?session=expired";
-        throw new Error("Authentication Token has Expired.");
-    }
-
     let data;
     try {
         data = await response.json();
@@ -24,6 +16,14 @@ const handleResponse = async (response) => {
         const text = await response.text().catch(() => '');
         if (!response.ok) throw new Error(text || `Error: ${response.status}`);
         return text;
+    }
+
+    if (response.status === 401 && localStorage.getItem('pals_token')) {
+        console.warn("Authentication Token has Expired. Evicting active terminal authorization layers...");
+        localStorage.clear();
+        alert("Your credentials have expired. Please log in again.");
+        window.location.href = "/login?session=expired";
+        throw new Error(data.message || "Authentication Token has Expired.");
     }
 
     if (!response.ok) {

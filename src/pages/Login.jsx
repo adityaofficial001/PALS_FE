@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import { BASE_URL } from '../services/api';
 import { ToastContainer, useToast } from '../components/Toast';
 import {
   GraduationCap, ShieldCheck, Users, BookOpen,
@@ -34,7 +35,7 @@ const Login = () => {
     try {
       console.log("Google Token Received:", googleResponse.credential);
       
-      const apiResponse = await axios.post("https://pals-be.onrender.com/api/auth/google-signin", {
+      const apiResponse = await axios.post(`${BASE_URL}/api/auth/google-signin`, {
         token: googleResponse.credential
       });
 
