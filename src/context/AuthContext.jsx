@@ -29,9 +29,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const data = await apiSignin(credentials);
       
-      if (data.user && data.user.status === 'PENDING') {
-        throw new Error("Your account is pending approval by the Admin. Please try again later.");
-      }
+      // if (data.user && data.user.status === 'PENDING') {
+      //   throw new Error("Your account is pending approval by the Admin. Please try again later.");
+      // }
 
       // Backend should return user object and token
       setUser(data.user);

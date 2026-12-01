@@ -112,11 +112,11 @@ const Login = () => {
     setLoading(true);
     try {
       const user = await login({ email, password });
-      if (user.status && user.status !== 'APPROVE') {
-        logout();
-        addToast("Account not yet approved by Admin", "error");
-        return;
-      }
+      // if (user.status && user.status !== 'APPROVE') {
+      //   logout();
+      //   addToast("Account not yet approved by Admin", "error");
+      //   return;
+      // }
       navigate(getRedirectPath(user.role));
     } catch (err) {
       setError(err.message || 'Login failed. Please check your credentials.');
