@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { signin as apiSignin, signup as apiSignup } from '../services/api';
+import { signin as apiSignin, signup as apiSignup, BASE_URL } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -29,9 +29,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const data = await apiSignin(credentials);
       
-      if (data.user && data.user.status === 'PENDING') {
-        throw new Error("Your account is pending approval by the Admin. Please try again later.");
-      }
+      // if (data.user && data.user.status === 'PENDING') {
+      //   throw new Error("Your account is pending approval by the Admin. Please try again later.");
+      // }
 
       // Backend should return user object and token
       setUser(data.user);
@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const currentToken = localStorage.getItem('pals_token');
       if (currentToken) {
-        await fetch('https://pals-be.onrender.com/api/auth/logout', {
+        await fetch(`${BASE_URL}/api/auth/logout`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${currentToken}`

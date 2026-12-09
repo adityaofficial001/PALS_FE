@@ -62,8 +62,8 @@ const StudentDashboard = () => {
           const targetCourseId = targetCourseNode?._id || targetCourseNode?.id;
           
           if (targetCourseId) {
-            const res = await axios.get(`https://pals-be.onrender.com/api/student/course/${targetCourseId}/assignment`, {
-              headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+            const res = await axios.get(`${BASE_URL}/api/student/course/${targetCourseId}/assignment`, {
+              headers: { Authorization: `Bearer ${localStorage.getItem("pals_token")}` }
             });
             const dataset = res.data?.data || res.data || [];
             if (Array.isArray(dataset)) {
@@ -88,10 +88,10 @@ const StudentDashboard = () => {
           selectedAnswer: selectedAnswers[idx] || ""
         }));
 
-        await axios.post(`https://pals-be.onrender.com/api/student/course/${courseId}/assignment/${assignmentId}/submit`, {
+        await axios.post(`${BASE_URL}/api/student/course/${courseId}/assignment/${assignmentId}/submit`, {
           answers: formattedAnswers
         }, {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+          headers: { Authorization: `Bearer ${localStorage.getItem("pals_token")}` }
         });
 
         alert("🎉 Assignment uploaded and submitted successfully!");
@@ -192,13 +192,13 @@ const StudentDashboard = () => {
 
       try {
         // 1. Fetch classroom video lectures using the structured student endpoint
-        const lectureRes = await axios.get(`https://pals-be.onrender.com/api/student/course/${resolvedCourseId}/lecture`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+        const lectureRes = await axios.get(`${BASE_URL}/api/student/course/${resolvedCourseId}/lecture`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem("pals_token")}` }
         });
 
         // 2. Fetch classroom assignments assigned to this curriculum container
-        const assessmentRes = await axios.get(`https://pals-be.onrender.com/api/student/course/${resolvedCourseId}/assignment`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+        const assessmentRes = await axios.get(`${BASE_URL}/api/student/course/${resolvedCourseId}/assignment`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem("pals_token")}` }
         });
 
         const lecturesList = lectureRes.data?.data || lectureRes.data || [];

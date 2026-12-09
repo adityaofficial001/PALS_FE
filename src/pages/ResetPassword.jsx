@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { Loader2, GraduationCap, Eye, EyeOff } from 'lucide-react';
 import { ToastContainer, useToast } from '../components/Toast';
+import { BASE_URL } from '../services/api';
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -24,7 +25,7 @@ const ResetPassword = () => {
     
     setLoading(true);
     try {
-      const response = await fetch(`https://pals-be.onrender.com/api/auth/reset-password/${token}`, {
+      const response = await fetch(`${BASE_URL}/api/auth/reset-password/${token}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password })
