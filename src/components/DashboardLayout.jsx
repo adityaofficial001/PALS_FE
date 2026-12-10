@@ -25,15 +25,7 @@ const DashboardLayout = ({ children, role, activeTab, onTabChange }) => {
                     activeTab={activeTab}
                 />
 
-                <main
-                    style={{
-                        flex: 1,
-                        padding: '2rem',
-                        marginLeft: isSidebarOpen ? 250 : 0,
-                        transition: 'margin-left 0.3s ease-in-out',
-                        backgroundColor: '#f8f9fa'
-                    }}
-                >
+                <main className={`dash-main${isSidebarOpen ? '' : ' is-collapsed'}`}>
                     {children}
                 </main>
             </div>

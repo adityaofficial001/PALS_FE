@@ -28,7 +28,7 @@ const Navbar = ({ toggleSidebar }) => {
   };
 
   return (
-    <nav className="navbar" style={{ borderBottom: '1px solid #f0f4f8' }}>
+    <nav className="navbar">
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <button
           onClick={toggleSidebar}

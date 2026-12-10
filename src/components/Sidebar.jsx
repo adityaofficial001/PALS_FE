@@ -68,10 +68,10 @@ const Sidebar = ({ isOpen, activeTab }) => {
   return (
     <div style={{
       position: 'fixed',
-      left: 0, top: 60, bottom: 0,
+      left: 0, top: 64, bottom: 0,
       width: 240,
       background: '#fff',
-      borderRight: '1px solid #f0f0f0',
+      borderRight: '1px solid #e8edf5',
       transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
       transition: 'transform 0.3s ease-in-out',
       zIndex: 900,

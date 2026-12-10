@@ -13,10 +13,10 @@ const ProfileDropdown = ({ user, onLogout }) => {
                 className="btn flex-center gap-2"
                 style={{ background: 'none', border: 'none' }}
             >
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <User size={20} />
+                <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
+                    <User size={16} />
                 </div>
-                <span>{user.name} ({user.role})</span>
+                <span className="nav-user-name">{user.name}</span>
                 <ChevronDown size={14} />
             </button>
 
@@ -27,9 +27,10 @@ const ProfileDropdown = ({ user, onLogout }) => {
                         top: '100%',
                         right: 0,
                         background: 'white',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                        borderRadius: 8,
-                        width: 200,
+                        boxShadow: '0 16px 40px rgba(15,23,42,0.12)',
+                        borderRadius: 14,
+                        border: '1px solid #eef2f7',
+                        width: 230,
                         zIndex: 100,
                         marginTop: '0.5rem',
                         overflow: 'hidden'

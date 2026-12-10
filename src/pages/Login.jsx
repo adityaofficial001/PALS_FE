@@ -262,13 +262,12 @@ const Login = () => {
           <div style={{ marginTop: '1.5rem', marginBottom: '1rem', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(255,255,255,0.15)' }}></div>
-              <span style={{ padding: '0 10px', color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>OR CONTINUING WITH</span>
+              <span style={{ padding: '0 10px', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>Or continue with</span>
               <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(255,255,255,0.15)' }}></div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', marginTop: '1rem' }}>
-              {/* Container hook where Google script injects the iframe button */}
-              <div id="googleSignInButtonDiv" style={{ width: '320px', display: 'block' }}></div>
+            <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: '0.25rem', overflow: 'hidden' }}>
+              <div id="googleSignInButtonDiv" style={{ width: '100%', maxWidth: 320 }}></div>
             </div>
           </div>
         </div>

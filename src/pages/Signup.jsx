@@ -82,19 +82,22 @@ const Signup = () => {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
           <div style={logoBadgeStyle}><GraduationCap size={30} color="white" /></div>
-          <h1 style={{ color: '#fff', fontSize: '2rem', fontWeight: 800 }}>PALS</h1>
+          <h1 style={{ color: '#fff', fontSize: '2rem', fontWeight: 800, margin: 0 }}>PALS</h1>
+          <p style={{ color: 'rgba(255,255,255,0.5)', margin: '0.4rem 0 0', fontSize: '0.9rem' }}>
+            Platform for Academic Learning & Support
+          </p>
         </div>
 
         {/* Form Card */}
         <div style={cardStyle}>
-          <h2 style={{ color: '#fff', fontSize: '1.25rem', marginBottom: '1.5rem' }}>Create an Account</h2>
+          <h2 style={{ color: '#fff', fontSize: '1.25rem', fontWeight: 700, margin: '0 0 1.5rem' }}>Create an Account</h2>
 
           {error && <div style={errorAlertStyle}>{error}</div>}
           {successMessage && <div style={successAlertStyle}><CheckCircle size={18} /> {successMessage}</div>}
 
           {!successMessage && (
             <form onSubmit={handleSubmit}>
-              <div style={gridStyle}>
+              <div className="auth-grid" style={gridStyle}>
                 <input name="name" value={formData.name} onChange={handleChange} placeholder="Full Name" style={inputStyle} />
                 <input name="number" value={formData.number} onChange={handleChange} placeholder="Mobile Number" style={inputStyle} />
               </div>
@@ -102,7 +105,7 @@ const Signup = () => {
               <input name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" style={{ ...inputStyle, marginBottom: '1rem' }} />
 
               <div style={{ position: 'relative', marginBottom: '1rem' }}>
-                <input type={showPass ? 'text' : 'password'} name="password" value={formData.password} onChange={handleChange} placeholder="Password" style={inputStyle} />
+                <input type={showPass ? 'text' : 'password'} name="password" value={formData.password} onChange={handleChange} placeholder="Password (min 8 characters)" style={{ ...inputStyle, paddingRight: '2.75rem' }} />
                 <button type="button" onClick={() => setShowPass(!showPass)} style={eyeButtonStyle}>
                   {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -126,6 +129,8 @@ const Signup = () => {
                   <option value="2023">2023</option>
                   <option value="2024">2024</option>
                   <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
                 </select>
               </div>
 
@@ -138,7 +143,7 @@ const Signup = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  style={{ background: 'none', border: 'none', color: '#6366f1', fontWeight: 600, cursor: 'pointer', padding: 0, outline: 'none' }}
+                  style={{ background: 'none', border: 'none', color: '#c4b5fd', fontWeight: 600, cursor: 'pointer', padding: 0, outline: 'none' }}
                 >
                   Sign in
                 </button>
@@ -147,26 +152,39 @@ const Signup = () => {
           )}
         </div>
       </div>
+      <style>{`
+        input::placeholder { color: rgba(255,255,255,0.4); }
+        input:focus, select:focus { border-color: rgba(99,102,241,0.7) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
+        select option { color: #0f172a; background: #fff; }
+      `}</style>
     </div>
   );
 };
 
 // --- Styles ---
 const containerStyle = {
-  minHeight: '100vh', background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem'
+  minHeight: '100vh',
+  background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 1rem',
+  fontFamily: "'Inter', -apple-system, sans-serif"
 };
 const cardStyle = {
-  background: 'rgba(255,255,255,0.03)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 20, padding: '2rem'
+  background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 20, padding: '2rem',
+  boxShadow: '0 20px 60px rgba(0,0,0,0.35)'
 };
 const logoBadgeStyle = {
-  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 60, height: 60, borderRadius: 16, background: '#6366f1', marginBottom: '1rem'
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 60, height: 60, borderRadius: 16,
+  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', boxShadow: '0 8px 24px rgba(99,102,241,0.4)', marginBottom: '1rem'
 };
 const gridStyle = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' };
 const inputStyle = {
-  width: '100%', padding: '0.8rem', borderRadius: 10, background: 'rgba(255,255,255,0.05)', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', outline: 'none'
+  width: '100%', padding: '0.8rem 0.9rem', borderRadius: 10, background: 'rgba(255,255,255,0.07)', color: '#fff',
+  border: '1px solid rgba(255,255,255,0.14)', outline: 'none', boxSizing: 'border-box', fontSize: '0.95rem'
 };
 const buttonStyle = {
-  width: '100%', padding: '1rem', background: '#6366f1', color: '#fff', borderRadius: 10, border: 'none', fontWeight: 600, cursor: 'pointer'
+  width: '100%', padding: '0.9rem', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', borderRadius: 10,
+  border: 'none', fontWeight: 600, cursor: 'pointer', boxShadow: '0 4px 15px rgba(99,102,241,0.4)',
+  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
 };
 const eyeButtonStyle = { position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' };
 const errorAlertStyle = { background: 'rgba(239, 68, 68, 0.1)', color: '#f87171', padding: '0.75rem', borderRadius: 8, marginBottom: '1rem', fontSize: '0.875rem', border: '1px solid rgba(239, 68, 68, 0.2)' };
